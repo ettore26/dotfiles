@@ -37,7 +37,7 @@
       "off": "󰂲",
       "connected": "󰂱"
     },
-    "on-click": "alacritty -e $HOME/.cargo/bin/bluetui",
+    "on-click": "ghostty -e $HOME/.cargo/bin/bluetui",
     "tooltip-format-connected": "{device_enumerate}"
   },
   "custom/music": {
@@ -60,13 +60,13 @@
     "format-disconnected": "󰤠 ",
     "interval": 5,
     "tooltip-format": "{essid} ({signalStrength}%)",
-    "on-click": "NEWT_MONO=1 alacritty -e nmtui"
+    "on-click": "NEWT_MONO=1 ghostty -e nmtui"
   },
   "cpu": {
     "interval": 1,
     "format": "  {icon0}{icon1}{icon2}{icon3} {usage:>2}%",
     "format-icons": ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"],
-    "on-click": "alacritty -e htop"
+    "on-click": "ghostty -e htop"
   },
   "memory": {
     "interval": 30,
@@ -88,7 +88,7 @@
       "headphone": "󰋋",
       "default": ["", "", " "]
     },
-    "on-click": "alacritty -e $HOME/.cargo/bin/wiremix",
+    "on-click": "ghostty -e $HOME/.cargo/bin/wiremix",
     "on-click-right": "pactl set-source-mute @DEFAULT_SOURCE@ toggle",
     "tooltip-format": "{desc} — {volume}%"
   },
