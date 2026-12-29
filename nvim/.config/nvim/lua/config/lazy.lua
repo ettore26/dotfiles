@@ -56,10 +56,10 @@ require("lazy").setup(
     require("plugins.core.smart-splits"),
     -- require("plugins.core.telescope"),
     -- AI
-    require("plugins.extra.codecompanion"),
+    -- require("plugins.extra.codecompanion"),
     require("plugins.extra.mcphub"),
     -- require("plugins.extra.avante"),
-    -- require("plugins.extra.claudecode"),
+    require("plugins.extra.claudecode"),
     -- note taking
     require("plugins.extra.markdown"),
     require("plugins.extra.obsidian"),

@@ -12,9 +12,11 @@ return {
   {
     'coder/claudecode.nvim',
     dependencies = { 'folke/snacks.nvim' },
+    -- Claude runs in its own tmux window and attaches with /ide: start the server at startup, never open a panel
+    event = 'VeryLazy',
+    opts = { terminal = { provider = 'none' } },
     config = true,
     keys = {
-      { '<leader>a', nil, desc = 'AI/Claude Code' },
       { '<leader>ac', '<cmd>ClaudeCode<cr>', desc = 'Toggle Claude' },
       { '<leader>af', '<cmd>ClaudeCodeFocus<cr>', desc = 'Focus Claude' },
       { '<leader>ar', '<cmd>ClaudeCode --resume<cr>', desc = 'Resume Claude' },

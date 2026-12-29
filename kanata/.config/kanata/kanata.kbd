@@ -1,5 +1,5 @@
 ;; Simple Kanata Config: Right Option -> Control, Caps Lock -> Esc (tap) / cursor-move layer (hold),
-;; every other key as on the stock MacBook keyboard
+;; fn+Caps Lock -> Caps Lock, Ctrl+[ -> Esc, every other key as on the stock MacBook keyboard
 
 (defcfg
   process-unmapped-keys yes  ;; crucial: passes all other keys through normally
@@ -17,12 +17,14 @@
   f1   f2   f3   f4   f5   f6   f7   f8   f9   f10  f11  f12
   left up   rght down bspc ret
   fn
-  caps h    j    k    l    w    b    0    4
+  caps h    j    k    l    w    b    0    4    lbrc
 )
 
 (defalias
   ;; Esc when tapped; the nav layer once another key is pressed and released, or after 200 ms
   cap (tap-hold-release 200 200 esc (layer-while-held nav))
+  ;; Esc (with Ctrl lifted) when either Ctrl is held, as in a terminal; [ otherwise
+  lbr (fork lbrc (unmod (lctl rctl) esc) (lctl rctl))
 )
 
 (deflayer default
@@ -30,7 +32,7 @@
   brdn brup mctl sls  dtn  dnd  rwd  pp   fwd  mute vold volu
   _    _    _    _    _    _
   (multi fn (layer-while-held fnkeys))  ;; fn still reaches macOS, so Globe shortcuts keep working
-  @cap _    _    _    _    _    _    _    _
+  @cap _    _    _    _    _    _    _    _    @lbr
 )
 
 ;; While fn is held
@@ -39,7 +41,7 @@
   f1   f2   f3   f4   f5   f6   f7   f8   f9   f10  f11  f12
   home pgup end  pgdn del  kprt
   _
-  _    _    _    _    _    _    _    _    _
+  caps _    _    _    _    _    _    _    _    _
 )
 
 ;; While Caps Lock is held: hjkl arrows, w/b word jumps, 0/$ line start/end (add Shift to select)
@@ -48,5 +50,5 @@
   _    _    _    _    _    _    _    _    _    _    _    _
   _    _    _    _    _    _
   _
-  _    left down up   rght A-rght A-left M-left M-rght
+  _    left down up   rght A-rght A-left M-left M-rght _
 )
