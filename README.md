@@ -39,11 +39,11 @@ stow */
 ### Omarchy
 
 Omarchy ships its own Hyprland, bash, terminal, tmux and btop configs, so don't run `stow */`
-there. Only nvim, zsh and what zsh needs are linked, and `~/.bashrc` stays Omarchy's:
+there. Only nvim, chrome, zsh and what zsh needs are linked, and `~/.bashrc` stays Omarchy's:
 
 ```bash
 stow --ignore='\.bashrc' shell
-stow scripts fzf
+stow scripts fzf chrome
 
 # Move Omarchy's ~/.config/nvim and ~/.local/share/nvim away first
 stow nvim
