@@ -22,7 +22,8 @@
     "move-tab-left": {
       "description": "Move tab left (⌘⇧P · Ctrl+Shift+P)",
       "suggested_key": {
-        "mac": "Command+Shift+P"
+        "mac": "Command+Shift+P",
+        "linux": "Ctrl+Shift+P"
       }
     },
     "next-group": {
