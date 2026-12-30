@@ -1,0 +1,11 @@
+#!/bin/bash
+# Points tmux's current-theme.conf at the gruvbox variant that fits the Omarchy theme's mode.
+
+mode=$(omarchy-theme-color --file ~/.local/state/omarchy/current/theme/colors.toml mode)
+themes=~/.config/tmux/themes
+[[ -f $themes/gruvbox-$mode.conf ]] || exit 0
+
+ln -sfn "gruvbox-$mode.conf" "$themes/current-theme.conf"
+if tmux has-session 2>/dev/null; then
+  tmux source-file "$themes/current-theme.conf"
+fi
