@@ -20,16 +20,36 @@ Personal configuration files for my development environment.
 
 ## Installation
 
-Use GNU Stow to symlink configurations:
+This repo lives at `~/Projects/dotfiles` (no longer `~/dotfiles`). Stow links into the parent of the
+repo by default, so `.stowrc` sets the target to `~`. Run Stow from the repo root, where it reads
+that file:
 
 ```bash
-# Install all configurations
-stow */
+git clone git@github.com:ettore26/dotfiles.git ~/Projects/dotfiles
+cd ~/Projects/dotfiles
 
-# Install specific configuration
+# Install specific configuration (add -n -v to preview)
 stow nvim
 stow hyprland
+
+# Install all configurations (not on Omarchy, see below)
+stow */
 ```
+
+### Omarchy
+
+Omarchy ships its own Hyprland, bash, terminal, tmux and btop configs, so don't run `stow */`
+there. Only nvim, zsh and what zsh needs are linked, and `~/.bashrc` stays Omarchy's:
+
+```bash
+stow --ignore='\.bashrc' shell
+stow scripts fzf
+
+# Move Omarchy's ~/.config/nvim and ~/.local/share/nvim away first
+stow nvim
+```
+
+The tmux keybindings are copied, not stowed, into `~/.config/tmux/tmux.conf`.
 
 ## Requirements
 

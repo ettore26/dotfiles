@@ -2,7 +2,7 @@
 
 <!-- 
 Commands
-    ln -s ~/dotfiles/service-managers/launchd/Library/LaunchAgents/com.user.custom.theme.watcher.plist ~/Library/LaunchAgents/
+    ln -s ~/Projects/dotfiles/service-managers/launchd/Library/LaunchAgents/com.user.custom.theme.watcher.plist ~/Library/LaunchAgents/
 
     sudo launchctl load ~/Library/LaunchAgents/com.user.custom.theme.watcher.plist
     sudo launchctl unload ~/Library/LaunchAgents/com.user.custom.theme.watcher.plist
